@@ -1,0 +1,59 @@
+{% include 'db_head.html' %}
+<div class="container" style="width:60%;padding-bottom:100px;">
+             <div class="checkout-address" style="padding-top:80px;">
+                 <div class="title-left">
+                     <h3>LOGIN</h3>
+                 </div>
+                 {% if messages %}
+                {% for message in messages %}
+                {%if message.tags == 'success'%}
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">×</button>
+                    {{ message }} 
+                </div>
+                {%elif  message.tags == 'error'%}
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">×</button>
+                    {{message}}
+                </div>
+                {%endif%}
+                {% endfor %}
+                {% endif %}
+
+                 <form method="post" > 
+                    {% csrf_token %}
+                     {%if type == 'student' %}
+                      <div class="row">
+                     <div class="col-md-12">
+                         <label for="RollNo">Roll No *</label>
+                         <div class="input-group">
+                             <input type="text" name="RollNo" class="form-control" id="RollNo" placeholder="" required>
+                             <div class="invalid-feedback" style="width: 100%;"> Your Roll No is required. </div>
+                         </div>
+                     </div>
+                     <div class="col-md-12">
+                             <label for="state">Password *</label>
+                             <input type="password" class="form-control" id="password" placeholder="" required name="password">
+                             <div class="invalid-feedback"> Please provide a valid password. </div>
+                         </div>
+                     </div>
+                     {%elif type == 'staff' %}
+                     <div class="row">
+                        <div class="col-md-12">
+                            <label for="RollNo">Staff Id*</label>
+                            <div class="input-group">
+                                <input type="text" name="RollNo" class="form-control" id="RollNo" placeholder="" required>
+                                <div class="invalid-feedback" style="width: 100%;"> Your Roll No is required. </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                                <label for="state">Password *</label>
+                                <input type="password" class="form-control" id="password" placeholder="" required name="password">
+                                <div class="invalid-feedback"> Please provide a valid password. </div>
+                            </div>
+                        </div>
+                     {%endif%}
+                     
+                 <input type="submit" class="btn karl-checkout-btn" value="LOGIN" style="margin:20px 0;"></form>
+   </div>        </div>    
+{% include 'footer.html' %}

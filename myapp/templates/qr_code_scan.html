@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code Scanner</title>
+</head>
+<body>
+    <h1>QR Code Scanner</h1>
+    <div id="result"></div>
+
+    <script>
+        function scanQRCode() {
+            fetch('/your-app/qr_code_scan/')  // Update the URL to match your Django URL configuration
+            .then(response => response.json())
+            .then(data => {
+                const qrCodeData = data.qr_code_data;
+                if (qrCodeData) {
+                    // Display the QR code data in the webpage
+                    document.getElementById('result').innerHTML = `QR Code Data: ${qrCodeData}`;
+
+                    // Perform a search action (e.g., open Google search with the QR code data)
+                    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(qrCodeData)}`;
+                    window.open(searchUrl, '_blank');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        // Call the scanQRCode function when the page loads
+        window.onload = scanQRCode;
+    </script>
+</body>
+</html>

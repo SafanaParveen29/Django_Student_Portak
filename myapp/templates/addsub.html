@@ -1,0 +1,56 @@
+{%include 'header.html'%}
+<div class="container" style="margin:0 auto;padding-top:100px;">
+<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+    <div class="card">
+        <h5 class="card-header">Add Credits</h5>
+        <div class="card-body">
+            {% if messages %}
+                {% for message in messages %}
+                {%if message.tags == 'success'%}
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">×</button>
+                    {{ message }} 
+                </div>
+                {%elif  message.tags == 'error'%}
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">×</button>
+                    {{message}}
+                </div>
+                {%endif%}
+                {% endfor %}
+                {% endif %}
+            <form  id="basicform" method="post" enctype="multipart/form-data">
+                {% csrf_token %}               
+                <div class="form-group">
+                    <label for="sem">Add Semester</label>
+                    <select name="sem" class="form-control">
+                        {% for semester in s %}
+                            <option value="{{ semester.id }}">{{ semester.sem }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Subject Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter Subject Name" name="name" required/>                    
+                </div>
+                <div class="form-group">
+                    <label for="code">Subject Code</label>
+                    <input type="text" class="form-control" id="code" placeholder="Enter Subject Code" name="code" required/>                    
+                </div>
+        
+                <div class="row">
+                    <div class="col-sm-6 pl-0">
+                    </div>
+                    <div class="col-sm-6 pl-0">
+                        <p class="text-right">
+                            <button type="submit" class="btn btn-space btn-primary">submit</button>
+                            <button type="reset" class="btn btn-space btn-secondary">Cancel</button>
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,82 @@
+{%include 'header.html'%}
+<div class="container" style="margin:0 auto;padding-top:100px;">
+<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+    <div class="card">
+        <h5 class="card-header">Add Credits</h5>
+        <div class="card-body">
+            {% if messages %}
+                {% for message in messages %}
+                {%if message.tags == 'success'%}
+                <div class="alert alert-success alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">×</button>
+                    {{ message }} 
+                </div>
+                {%elif  message.tags == 'error'%}
+                <div class="alert alert-danger alert-dismissible">
+                    <button type="button" class="close" data-dismiss="alert">×</button>
+                    {{message}}
+                </div>
+                {%endif%}
+                {% endfor %}
+                {% endif %}
+            <form  id="basicform" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="seme">Add Semester</label>
+                    <select name="seme" class="form-control">
+                        {% for semester in s %}
+                            <option value="{{ semester.id }}">{{ semester.sem }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subj">Add Subject</label>
+                    <select name="subj" class="form-control">
+                        {% for i in sub %}
+                          <option value="{{ i.id }}">{{ i.courseTitle}}({{i.courseCode}}) </option>
+                        {% endfor %}
+                    </select>
+                </div>                   
+                <div class="form-group">
+                    <label for="attendance">Attendance</label>
+                    <input type="number" class="form-control" id="attendance" placeholder="Enter Attendance" name="attendance" required/>                    
+                </div>
+                <div class="form-group">
+                    <label for="credit">Credit</label>
+                    <input type="number" class="form-control" id="credit" placeholder="Enter credit" name="credit" required/>                    
+                </div>
+
+                <div class="form-group">
+                    <label for="Result">Result</label>
+                    <select name="Result" class="form-control">
+                        {% for category_key, category_value in status %}
+                          <option value="{{ category_key }}">{{ category_value }}</option>
+                        {% endfor %}
+                    </select>
+                </div> 
+
+                <div class="form-group">
+                    <label for="fee">Course Fees</label>
+                    <select name="fee" class="form-control">
+                        {% for category_key, category_value in fee %}
+                          <option value="{{ category_key }}">{{ category_value }}</option>
+                        {% endfor %}
+                    </select>
+                </div> 
+
+               
+                <div class="row">
+                    <div class="col-sm-6 pl-0">
+                    </div>
+                    <div class="col-sm-6 pl-0">
+                        <p class="text-right">
+                            <button type="submit" class="btn btn-space btn-primary">submit</button>
+                            <button type="reset" class="btn btn-space btn-secondary">Cancel</button>
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,52 @@
+{%include 'header.html'%}
+<div class="container" style="margin:0 auto;padding-top:100px;">
+<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12" >
+    {% for semester_data in semester_data %}
+    <div class="card">
+        <h5 class="card-header">{{ semester_data.semester.sem }}</h5>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead style="background: blue; color: #FFF;">
+                        <tr class="white">
+                            <th>Sno</th>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Attendance</th>
+                            <th>Credit</th>
+                            <th>Fees</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in semester_data.courses %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{course.student.FirstName}} ({{ course.student.RollNo }})</td>
+                                <td> {{ course.subject.courseTitle }} ({{ course.subject.courseCode }})</td>
+                                <td>{{ course.attenance }}</td>
+                                <td>{{ course.credit }}</td>
+                                <td>{{ course.fee }}</td>                                
+                                <td>{{ course.result }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center">No courses for this semester</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="7" style="text-align:center;background: blue;color: #FFF;padding: 10px;">
+                                <h5>Total Credits: {{ semester_data.total_credits }}</h5>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+
+</div>
+</div>
